@@ -6,4 +6,5 @@ Enquiries are saved raw before any extraction runs, deduplicated by normalized p
 
 ## Status
 
-Initial scaffold committed. Next up: SQLAlchemy models, raw-save-first storage, deduplication, extraction, drafting, FastAPI API, evaluation harness, and the React approval board.
+- Models & storage ready: SQLite schema (`leads` + `events`), raw-save-first persistence, normalized-phone deduplication, CSV export, and an optional env-gated Google Sheets adapter stub.
+- Next up: extraction module, stage-aware WhatsApp drafter, FastAPI endpoints, evaluation harness, and React approval board.

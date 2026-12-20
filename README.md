@@ -7,4 +7,5 @@ Enquiries are saved raw before any extraction runs, deduplicated by normalized p
 ## Status
 
 - Models & storage ready: SQLite schema (`leads` + `events`), raw-save-first persistence, normalized-phone deduplication, CSV export, and an optional env-gated Google Sheets adapter stub.
-- Next up: extraction module, stage-aware WhatsApp drafter, FastAPI endpoints, evaluation harness, and React approval board.
+- Extraction & drafting ready: strict Pydantic schema, deterministic offline extractor (English + Nepali/Romanized Nepali) with `low_info_flag`, pluggable Ollama/OpenAI-compatible hook with 1 repair retry, and stage-aware WhatsApp drafter checked against banned price/guarantee claims.
+- Next up: FastAPI endpoints, digest CLI, 24-enquiry evaluation harness, pytest suite, CI, and React approval board.

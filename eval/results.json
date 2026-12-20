@@ -1,0 +1,59 @@
+{
+  "total_enquiries": 24,
+  "provider": "deterministic",
+  "field_accuracy": {
+    "business_type": {
+      "correct": 23,
+      "total": 24,
+      "accuracy": 0.9583
+    },
+    "need": {
+      "correct": 24,
+      "total": 24,
+      "accuracy": 1.0
+    },
+    "budget_signal": {
+      "correct": 23,
+      "total": 24,
+      "accuracy": 0.9583
+    },
+    "urgency": {
+      "correct": 24,
+      "total": 24,
+      "accuracy": 1.0
+    }
+  },
+  "low_info_flag": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 0,
+    "tn": 19,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0
+  },
+  "draft_banned_claim_violations": 0,
+  "draft_violations": [],
+  "mismatches": [
+    {
+      "id": "E04",
+      "raw_message": "We need a booking system for haircut slots this week. What is the price?",
+      "mismatches": {
+        "business_type": {
+          "expected": "salon",
+          "got": "unknown"
+        }
+      }
+    },
+    {
+      "id": "E08",
+      "raw_message": "Hardware store here. Customers keep asking for our price list on WhatsApp. Can you automate replies ASAP?",
+      "mismatches": {
+        "budget_signal": {
+          "expected": "none_mentioned",
+          "got": "asking_price"
+        }
+      }
+    }
+  ]
+}

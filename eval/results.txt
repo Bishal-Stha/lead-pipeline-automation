@@ -1,0 +1,20 @@
+lead-pipeline-automation eval (24 invented enquiries, provider=deterministic)
+========================================================================
+Field accuracy:
+  - business_type   23/24 ( 95.8%)
+  - need            24/24 (100.0%)
+  - budget_signal   23/24 ( 95.8%)
+  - urgency         24/24 (100.0%)
+
+Low-info flag detection:
+  - TP=5 FP=0 FN=0 TN=19
+  - Precision: 100.0%
+  - Recall:    100.0%
+  - F1:        100.0%
+
+Draft banned-claim violations: 0
+Total enquiries with any mismatch: 2
+
+Mismatches:
+  - E04: {'business_type': {'expected': 'salon', 'got': 'unknown'}}
+  - E08: {'budget_signal': {'expected': 'none_mentioned', 'got': 'asking_price'}}

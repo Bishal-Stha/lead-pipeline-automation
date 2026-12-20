@@ -329,7 +329,7 @@ HIGH_BUDGET_RE = re.compile(
 )
 
 HIGH_URGENCY_RE = re.compile(
-    r"(?:\basap\b|\burgent\w*\b|\bimmediately\b|\btoday\b|\btomorrow\b|\bthis\s*week\b|\baaja\b|\baajai\b|\bbholi\b|\bturuntai\b|\bchhito\b|\bchito\b|\bopening\s*(?:on|this|next|in\s*\d+\s*days?)\b|\blaunching\s*(?:soon|this|next)\b|\bright\s*away\b|तुरुन्तै|आजै|भोलि|छिट्टै|जरुरी)",
+    r"(?:\basap\b|\burgent\w*\b|\bimmediately\b|\btoday\b|\btomorrow\b|\bthis\s*week\b|\baaja\b|\baajai\b|\bbholi\b|\bturuntai\b|\bchhito\b|\bchito\b|\bopening\s*(?:on|this\s*week|in\s*\d+\s*days?)\b|\blaunching\s*(?:this\s*week|today|tomorrow)\b|\bright\s*away\b|तुरुन्तै|आजै|भोलि|छिट्टै|जरुरी)",
     re.IGNORECASE,
 )
 

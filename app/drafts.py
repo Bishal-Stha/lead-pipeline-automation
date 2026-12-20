@@ -18,7 +18,7 @@ BANNED_CLAIM_PATTERNS: tuple[tuple[str, str], ...] = (
     ("starting_at_price", r"\bstarting\s+at\b|\bonly\s+\d+\b"),
     ("guaranteed_outcome", r"\b100%\s*guarantee\w*|\bguaranteed\s+(?:roi|sales|clients|leads|results|growth)\b"),
     ("double_sales_claim", r"\b(?:double|triple|10x)\s+your\s+(?:sales|revenue|leads|customers)\b"),
-    ("google_rank_promise", r"\b(?:#1|number\s*one|top\s*rank)\s+on\s+google\b"),
+    ("google_rank_promise", r"(?<!\w)(?:#1|number\s*one|top\s*rank)\s+on\s+google\b"),
     ("free_forever", r"\bfree\s+forever\b|\bzero\s+cost\b"),
     ("unrealistic_deadline", r"\b(?:done|ready|live)\s+(?:in\s+(?:1|2|two)\s+hours?|tonight)\b"),
 )

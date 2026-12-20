@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment & secrets
+.env
+.env.*
+!.env.example
+
+# Local databases & runtime data
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+data/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+node_modules/
+dist/
+.pnpm-store/
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

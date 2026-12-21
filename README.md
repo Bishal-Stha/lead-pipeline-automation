@@ -71,6 +71,8 @@ python scripts/follow_up_digest.py --stale-days 3 --json
 
 ### Frontend approval board
 
+Live UI (Vercel): https://lead-pipeline-automation-ui.vercel.app
+
 ```bash
 cd frontend
 pnpm install
@@ -78,3 +80,24 @@ pnpm run dev
 ```
 
 Build check: `pnpm run build` (uses `react`, `react-dom`, `vite`, and `@vitejs/plugin-react` only).
+
+## Deployment
+
+### Frontend (Vercel)
+
+The `frontend/` app uses `frontend/vercel.json` for SPA fallback and reads the backend URL from `VITE_API_URL` (defaulting to `http://127.0.0.1:8000` in local dev):
+
+1. Set `VITE_API_URL` in the Vercel project environment variables to your deployed backend URL (e.g. `https://lead-pipeline-automation-api.onrender.com`).
+2. Deploy from `frontend/`:
+
+```bash
+cd frontend
+vercel --prod --yes --name lead-pipeline-automation-ui
+```
+
+### Backend (Render / Railway)
+
+- **Render (`render.yaml`):** Connect this repository as a Render Blueprint or Python Web Service (`uvicorn app.main:app --host 0.0.0.0 --port $PORT`, health check at `/health`).
+- **Railway (`railway.toml`):** Connect this repository to Railway; `railway.toml` configures Nixpacks build, `uvicorn app.main:app --host 0.0.0.0 --port $PORT`, and `/health` health check.
+- Set `CORS_ORIGINS` on the backend to include your Vercel frontend URL (`https://lead-pipeline-automation-ui.vercel.app`).
+- Optional integrations (`LLM_PROVIDER=ollama` / `openai_compat`, `GOOGLE_SHEETS_ENABLED=true`) can be configured via the environment variables listed in `.env.example` and `render.yaml`.

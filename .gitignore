@@ -31,6 +31,9 @@ node_modules/
 dist/
 .pnpm-store/
 
+# Vercel
+.vercel
+
 # OS / Editor
 .DS_Store
 Thumbs.db

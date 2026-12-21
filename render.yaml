@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: lead-pipeline-automation-api
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        value: sqlite:///./leads.db
+      - key: DEDUP_WINDOW_HOURS
+        value: "24"
+      - key: DEFAULT_STALE_DAYS
+        value: "3"
+      - key: LLM_PROVIDER
+        value: deterministic
+      - key: LLM_BASE_URL
+        sync: false
+      - key: LLM_MODEL
+        value: llama3.2:3b
+      - key: LLM_API_KEY
+        sync: false
+      - key: GOOGLE_SHEETS_ENABLED
+        value: "false"
+      - key: GOOGLE_SHEETS_ID
+        sync: false
+      - key: GOOGLE_SHEETS_WORKSHEET
+        value: Leads
+      - key: GOOGLE_SHEETS_CREDENTIALS_PATH
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false

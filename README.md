@@ -73,6 +73,8 @@ python scripts/follow_up_digest.py --stale-days 3 --json
 
 Live UI (Vercel): https://lead-pipeline-automation-ui.vercel.app
 
+When `VITE_API_URL` is not configured on a hosted deployment (or when the local backend is unreachable), the frontend automatically activates **Browser Demo Mode** (`frontend/src/demoBackend.js`), seeding `localStorage` with 6 invented demo leads and supporting enquiry submission, phone deduplication, deterministic qualification, low-info flagging, WhatsApp draft approval (`wa.me` links), follow-up digest, and client-side CSV export.
+
 ```bash
 cd frontend
 pnpm install

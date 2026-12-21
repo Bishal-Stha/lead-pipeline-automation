@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 import {
   approveLeadDraft,
+  downloadCsvExport,
   fetchFollowUpDigest,
   fetchHealth,
   fetchLead,
   fetchLeads,
-  getCsvExportUrl,
+  isDemoMode,
   submitIntake,
   updateLeadStage,
 } from "./api.js";
@@ -37,6 +38,7 @@ function formatUtc(iso) {
 export default function App() {
   const [tab, setTab] = useState("leads");
   const [health, setHealth] = useState(null);
+  const [demoMode, setDemoMode] = useState(() => isDemoMode());
   const [leads, setLeads] = useState([]);
   const [stageFilter, setStageFilter] = useState("");
   const [search, setSearch] = useState("");
@@ -71,6 +73,7 @@ export default function App() {
         lowInfo: lowInfoOnly,
       });
       setLeads(data.leads || []);
+      setDemoMode(isDemoMode());
     } catch (err) {
       setError(err.message);
     } finally {
@@ -88,7 +91,12 @@ export default function App() {
   }, [staleDays]);
 
   useEffect(() => {
-    fetchHealth().then(setHealth).catch(() => setHealth(null));
+    fetchHealth()
+      .then((h) => {
+        setHealth(h);
+        setDemoMode(Boolean(h?.demo_mode) || isDemoMode());
+      })
+      .catch(() => setHealth(null));
   }, []);
 
   useEffect(() => {
@@ -191,10 +199,14 @@ export default function App() {
           </p>
         </div>
         <div className="topbar-actions">
-          <span className="guardrail-pill">AI drafts, human sends — never auto-sends</span>
-          <a className="btn" href={getCsvExportUrl()} target="_blank" rel="noreferrer">
+          <span className={`guardrail-pill ${demoMode ? "demo-pill" : ""}`}>
+            {demoMode
+              ? "Demo Mode (Browser Storage) · Human-in-the-loop: AI drafts, human sends"
+              : "AI drafts, human sends — never auto-sends"}
+          </span>
+          <button type="button" className="btn" onClick={downloadCsvExport}>
             Export CSV
-          </a>
+          </button>
         </div>
       </header>
 
@@ -610,10 +622,17 @@ export default function App() {
         </div>
       )}
 
-      <footer className="muted" style={{ marginTop: 20 }}>
-        Provider: <code>{health?.llm_provider || "deterministic"}</code> · Storage: SQLite default
-        (Google Sheets: <code>{health?.google_sheets?.status || "disabled"}</code>) · Demo data is
-        100% invented.
+      <footer className="muted app-footer">
+        Provider: <code>{health?.llm_provider || "deterministic"}</code> · Storage:{" "}
+        {demoMode ? (
+          <code>localStorage (browser demo)</code>
+        ) : (
+          <>
+            SQLite default (Google Sheets:{" "}
+            <code>{health?.google_sheets?.status || "disabled"}</code>)
+          </>
+        )}{" "}
+        · Demo data is 100% invented.
       </footer>
     </div>
   );
